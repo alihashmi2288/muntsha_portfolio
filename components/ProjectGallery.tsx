@@ -40,7 +40,7 @@ const projects: Project[] = [
     {
         id: "kitchen",
         category: "Kitchen",
-        image: "/JVT-VILLA/KITCHEN/DSC03781.JPG",
+        image: "/JVT-VILLA/KITCHEN/kitchenfinal.JPG",
         title: "Culinary Haven",
     },
     {
