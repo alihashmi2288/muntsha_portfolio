@@ -67,6 +67,7 @@ export function Navbar() {
                         scrolled ? "text-dark-900 dark:text-white" : "text-white"
                     )}
                     onClick={() => setIsOpen(!isOpen)}
+                    aria-label="Toggle navigation menu"
                 >
                     {isOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>

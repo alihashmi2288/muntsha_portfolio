@@ -87,6 +87,27 @@ const projects: Project[] = [
         ],
         title: "Spa & Wellness",
     },
+    {
+        id: "pool",
+        category: "Pool & Outdoor Living",
+        coverImage: "/JVT-VILLA/POOL/DSC03674.JPG",
+        gallery: [
+            "/JVT-VILLA/POOL/DSC03674.JPG",
+            "/JVT-VILLA/POOL/DSC03676.JPG",
+            "/JVT-VILLA/POOL/DSC03680.JPG"
+        ],
+        title: "Oasis Retreat",
+    },
+    {
+        id: "staircase",
+        category: "Staircase",
+        coverImage: "/JVT-VILLA/STAIR CASE/DSC03721.JPG",
+        gallery: [
+            "/JVT-VILLA/STAIR CASE/DSC03721.JPG",
+            "/JVT-VILLA/STAIR CASE/DSC03719.JPG"
+        ],
+        title: "Sculptural Ascent",
+    },
 ];
 
 export function ProjectGallery() {
@@ -220,6 +241,7 @@ export function ProjectGallery() {
                         <button
                             className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors z-[110] p-2 hover:bg-white/10 rounded-full"
                             onClick={closeProject}
+                            aria-label="Close gallery"
                         >
                             <X size={32} />
                         </button>
@@ -230,14 +252,14 @@ export function ProjectGallery() {
                                 <button
                                     className="absolute left-2 md:left-8 text-white/50 hover:text-white hover:bg-white/10 p-3 rounded-full transition-all z-[110]"
                                     onClick={prevImage}
-                                    aria-label="Previous item"
+                                    aria-label="Previous image"
                                 >
                                     <ChevronLeft size={40} className="md:w-12 md:h-12" />
                                 </button>
                                 <button
                                     className="absolute right-2 md:right-8 text-white/50 hover:text-white hover:bg-white/10 p-3 rounded-full transition-all z-[110]"
                                     onClick={nextImage}
-                                    aria-label="Next item"
+                                    aria-label="Next image"
                                 >
                                     <ChevronRight size={40} className="md:w-12 md:h-12" />
                                 </button>

@@ -2,14 +2,14 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Volume2, VolumeX, Play } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function VideoShowcase() {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const audioRef = useRef<HTMLAudioElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const [isMuted, setIsMuted] = useState(true);
-    const [isPlaying, setIsPlaying] = useState(false);
     const [hasInteracted, setHasInteracted] = useState(false);
 
     const { scrollYProgress } = useScroll({
@@ -21,28 +21,41 @@ export function VideoShowcase() {
     const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.8, 1, 1, 0.8]);
 
     useEffect(() => {
-        // Auto-play when in view logic could go here, 
-        // but simple 'autoplay muted' attribute is more reliable for browsers.
+        // Auto-play when in view logic.
+        // We rely on 'autoplay muted' for the video.
         if (videoRef.current) {
-            videoRef.current.play().then(() => {
-                setIsPlaying(true);
-            }).catch(() => {
+            videoRef.current.play().catch(() => {
                 // Autoplay prevented
-                setIsPlaying(false);
             });
         }
     }, []);
 
     const toggleMute = () => {
-        if (videoRef.current) {
-            videoRef.current.muted = !videoRef.current.muted;
-            setIsMuted(videoRef.current.muted);
-            setHasInteracted(true);
+        setHasInteracted(true);
+        if (videoRef.current && audioRef.current) {
+            const newMutedState = !videoRef.current.muted;
+
+            // Toggle Video Mute
+            videoRef.current.muted = newMutedState;
+            setIsMuted(newMutedState);
+
+            // Toggle Audio Track
+            if (!newMutedState) {
+                // Unmuting: Play music
+                audioRef.current.volume = 0.5; // Set volume to 50%
+                audioRef.current.play().catch((err) => console.error("Audio play failed:", err));
+            } else {
+                // Muting: Pause music
+                audioRef.current.pause();
+            }
         }
     };
 
     return (
         <section ref={containerRef} className="relative w-full h-[60vh] md:h-[80vh] bg-black overflow-hidden flex items-center justify-center my-0">
+            {/* Background Audio Track */}
+            <audio ref={audioRef} src="/music.mp3" loop />
+
             {/* Parallax Video Container */}
             <motion.div
                 style={{ y, opacity }}
@@ -78,14 +91,14 @@ export function VideoShowcase() {
                     <button
                         onClick={toggleMute}
                         className={cn(
-                            "group flex items-center gap-3 px-6 py-3 rounded-full border border-white/30 bg-black/30 backdrop-blur-md hover:bg-white/10 transition-all duration-300",
+                            "group flex items-center gap-3 px-6 py-3 rounded-full border border-white/30 bg-black/30 backdrop-blur-md hover:bg-white/10 transition-all duration-300 cursor-pointer",
                             hasInteracted ? "bg-black/50" : "animate-pulse border-white/60"
                         )}
                     >
                         {isMuted ? (
                             <>
                                 <VolumeX className="text-white" size={20} />
-                                <span className="text-white text-sm tracking-widest uppercase">Unmute</span>
+                                <span className="text-white text-sm tracking-widest uppercase">Unmute & Play Music</span>
                             </>
                         ) : (
                             <>

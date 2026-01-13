@@ -22,20 +22,15 @@ export function Hero() {
 
             {/* Content */}
             <div className="relative z-10 container mx-auto px-6 text-center text-white">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="flex flex-col items-center"
-                >
-                    <span className="text-sm md:text-base tracking-[0.3em] uppercase mb-4 text-gold-200">
+                <div className="flex flex-col items-center">
+                    <span className="text-sm md:text-base tracking-[0.3em] uppercase mb-4 text-gold-200 animate-fade-in">
                         Interior Design Portfolio
                     </span>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-medium tracking-tight mb-6 leading-tight">
+                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-medium tracking-tight mb-6 leading-tight animate-fade-up">
                         Muntsha <br />
                         <span className="italic text-gold-300">Design</span>
                     </h1>
-                    <p className="max-w-xl mx-auto text-lg md:text-xl text-zinc-200 font-light leading-relaxed mb-10">
+                    <p className="max-w-xl mx-auto text-lg md:text-xl text-zinc-200 font-light leading-relaxed mb-10 animate-fade-up" style={{ animationDelay: "0.2s" }}>
                         Where luxury becomes an atmosphere. Curating spaces of modern
                         elegance, timeless comfort, and refined taste.
                     </p>
@@ -44,11 +39,12 @@ export function Hero() {
                         href="#projects"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className="px-8 py-4 bg-white text-dark-900 font-medium text-sm tracking-widest uppercase hover:bg-gold-50 transition-colors"
+                        className="px-8 py-4 bg-white text-dark-900 font-medium text-sm tracking-widest uppercase hover:bg-gold-50 transition-colors animate-fade-up"
+                        style={{ animationDelay: "0.4s" }}
                     >
                         View Projects
                     </motion.a>
-                </motion.div>
+                </div>
             </div>
 
             {/* Scroll indicator */}
