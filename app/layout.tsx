@@ -16,7 +16,31 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Muntsha | Interior Design Portfolio",
-  description: "A world of modern luxury — designed with vision.",
+  description: "Experience the art of modern luxury interior design. A portfolio by Muntsha showcasing curated spaces of elegance, comfort, and refined taste.",
+  metadataBase: new URL("https://muntsha-portfolio.vercel.app"),
+  openGraph: {
+    title: "Muntsha | Interior Design Portfolio",
+    description: "Experience the art of modern luxury interior design. curated spaces of elegance.",
+    url: "https://muntsha-portfolio.vercel.app",
+    siteName: "Muntsha Design",
+    images: [
+      {
+        url: "/JVT-VILLA/LIVINGROOM/DSC03703.JPG",
+        width: 1200,
+        height: 630,
+        alt: "Luxury Living Room by Muntsha Design",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muntsha | Interior Design Portfolio",
+    description: "Curated spaces of modern elegance and refined taste.",
+    images: ["/JVT-VILLA/LIVINGROOM/DSC03703.JPG"],
+  },
+  keywords: ["Interior Design", "Luxury Homes", "Dubai Interior Design", "Modern Architecture", "Portfolio"],
 };
 
 export default function RootLayout({

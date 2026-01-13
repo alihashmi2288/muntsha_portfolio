@@ -74,12 +74,12 @@ export function Navbar() {
 
             {/* Mobile Menu Overlay */}
             {isOpen && (
-                <div className="absolute top-full left-0 w-full bg-white dark:bg-black shadow-lg py-8 px-6 flex flex-col space-y-6 md:hidden animate-fade-in border-t border-zinc-100 dark:border-zinc-800">
+                <div className="absolute top-full left-0 w-full bg-white/95 dark:bg-black/95 backdrop-blur-xl shadow-xl py-8 px-6 flex flex-col space-y-6 md:hidden animate-fade-in border-t border-zinc-100 dark:border-zinc-800 h-screen">
                     {navLinks.map((link) => (
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="text-lg font-display text-dark-900 dark:text-white hover:text-gold-500"
+                            className="text-2xl font-display text-dark-900 dark:text-white hover:text-gold-500 transition-colors"
                             onClick={() => setIsOpen(false)}
                         >
                             {link.name}

@@ -3,13 +3,14 @@
 @theme {
   --font-display: 'Playfair Display', serif;
   --font-sans: 'Inter', sans-serif;
-  
+
   --color-gold-50: #FDFAEC;
   --color-gold-100: #FBF4D3;
   --color-gold-200: #F6E6A6;
   --color-gold-300: #F0D574;
   --color-gold-400: #EAC248;
-  --color-gold-500: #D4AF37; /* Primary Gold */
+  --color-gold-500: #D4AF37;
+  /* Primary Gold */
   --color-gold-600: #AA8C2C;
   --color-gold-700: #806921;
   --color-gold-800: #5D4C18;
@@ -17,19 +18,35 @@
 
   --color-dark-900: #0a0a0a;
   --color-dark-800: #171717;
-  
+
   --animate-fade-in: fade-in 0.5s ease-out;
   --animate-fade-up: fade-up 0.7s ease-out;
-  
+
   @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
-  
+
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 :root {
@@ -50,7 +67,11 @@ body {
   font-family: var(--font-sans);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
 }
-
