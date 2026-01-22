@@ -11,6 +11,7 @@ export function VideoShowcase() {
     const containerRef = useRef<HTMLDivElement>(null);
     const [isMuted, setIsMuted] = useState(true);
     const [hasInteracted, setHasInteracted] = useState(false);
+    const [shouldLoad, setShouldLoad] = useState(false);
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -21,31 +22,37 @@ export function VideoShowcase() {
     const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.8, 1, 1, 0.8]);
 
     useEffect(() => {
-        // Auto-play when in view logic.
-        // We rely on 'autoplay muted' for the video.
-        if (videoRef.current) {
-            videoRef.current.play().catch(() => {
-                // Autoplay prevented
-            });
-        }
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    setShouldLoad(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: "200px" }
+        );
+
+        if (containerRef.current) observer.observe(containerRef.current);
+        return () => observer.disconnect();
     }, []);
+
+    useEffect(() => {
+        if (shouldLoad && videoRef.current) {
+            videoRef.current.play().catch(() => { });
+        }
+    }, [shouldLoad]);
 
     const toggleMute = () => {
         setHasInteracted(true);
         if (videoRef.current && audioRef.current) {
             const newMutedState = !videoRef.current.muted;
-
-            // Toggle Video Mute
             videoRef.current.muted = newMutedState;
             setIsMuted(newMutedState);
 
-            // Toggle Audio Track
             if (!newMutedState) {
-                // Unmuting: Play music
-                audioRef.current.volume = 0.5; // Set volume to 50%
+                audioRef.current.volume = 0.5;
                 audioRef.current.play().catch((err) => console.error("Audio play failed:", err));
             } else {
-                // Muting: Pause music
                 audioRef.current.pause();
             }
         }
@@ -61,15 +68,18 @@ export function VideoShowcase() {
                 style={{ y, opacity }}
                 className="absolute inset-0 w-full h-[120%] -top-[10%]"
             >
-                <video
-                    ref={videoRef}
-                    src="/JVT-VILLA/FULL OVERVIEW/project-overview.mp4"
-                    className="w-full h-full object-cover opacity-90"
-                    playsInline
-                    autoPlay
-                    muted
-                    loop
-                />
+                {shouldLoad && (
+                    <video
+                        ref={videoRef}
+                        src="/JVT-VILLA/FULL OVERVIEW/project-overview.mp4"
+                        className="w-full h-full object-cover opacity-90"
+                        playsInline
+                        muted
+                        loop
+                    >
+                        <track kind="captions" srcLang="en" label="English" />
+                    </video>
+                )}
                 <div className="absolute inset-0 bg-black/20" />
             </motion.div>
 
@@ -90,6 +100,7 @@ export function VideoShowcase() {
 
                     <button
                         onClick={toggleMute}
+                        aria-label={isMuted ? "Unmute and play music" : "Mute sound"}
                         className={cn(
                             "group flex items-center gap-3 px-6 py-3 rounded-full border border-white/30 bg-black/30 backdrop-blur-md hover:bg-white/10 transition-all duration-300 cursor-pointer",
                             hasInteracted ? "bg-black/50" : "animate-pulse border-white/60"

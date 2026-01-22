@@ -110,6 +110,47 @@ const projects: Project[] = [
     },
 ];
 
+function GalleryVideo({ src }: { src: string }) {
+    const [shouldLoad, setShouldLoad] = useState(false);
+    const ref = useCallback((node: HTMLDivElement) => {
+        if (!node) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    setShouldLoad(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: "200px" }
+        );
+        observer.observe(node);
+    }, []);
+
+    return (
+        <div ref={ref} className="w-full h-full relative">
+            {shouldLoad ? (
+                <>
+                    <video
+                        src={src}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        muted
+                        loop
+                        playsInline
+                        autoPlay
+                    />
+                    <div className="absolute inset-0 bg-black/10 flex items-center justify-center opacity-70 group-hover:opacity-100 transition-opacity">
+                        <div className="bg-white/20 backdrop-blur-sm p-3 rounded-full">
+                            <Play className="text-white fill-white" size={20} />
+                        </div>
+                    </div>
+                </>
+            ) : (
+                <div className="w-full h-full bg-zinc-200 animate-pulse" />
+            )}
+        </div>
+    );
+}
+
 export function ProjectGallery() {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -163,6 +204,9 @@ export function ProjectGallery() {
                 <div className="mb-16 text-center">
                     <span className="text-gold-600 tracking-widest uppercase text-sm font-medium">Portfolio</span>
                     <h2 className="text-4xl md:text-5xl font-display mt-4 text-dark-900">Selected Works</h2>
+                    <p className="max-w-3xl mx-auto mt-6 text-gray-600 leading-relaxed text-lg">
+                        The villa I designed in JVT District 8 is a fully upgraded, contemporary home that reflects both refined aesthetics and thoughtful functionality. Spanning 660 square meters with a generous 7104.18‑square‑foot plot, the residence offers expansive living anchored by five elegant bedrooms and six well-appointed bathrooms. The interior has been elevated through meticulous detailing, while the outdoor spaces feature a dedicated barbecue area and a serene private pool that enhance the villa’s lifestyle appeal. This project represents a meaningful milestone for me, shaped and strengthened through the professional guidance of experienced mentors who supported the design journey.
+                    </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -178,21 +222,7 @@ export function ProjectGallery() {
                         >
                             <div className="relative aspect-[4/5] overflow-hidden bg-zinc-100">
                                 {isVideo(project.coverImage) ? (
-                                    <>
-                                        <video
-                                            src={project.coverImage}
-                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                            muted
-                                            loop
-                                            playsInline
-                                            autoPlay // Auto-play preview
-                                        />
-                                        <div className="absolute inset-0 bg-black/10 flex items-center justify-center opacity-70 group-hover:opacity-100 transition-opacity">
-                                            <div className="bg-white/20 backdrop-blur-sm p-3 rounded-full">
-                                                <Play className="text-white fill-white" size={20} />
-                                            </div>
-                                        </div>
-                                    </>
+                                    <GalleryVideo src={project.coverImage} />
                                 ) : (
                                     <Image
                                         src={project.coverImage}
@@ -220,7 +250,7 @@ export function ProjectGallery() {
                             </div>
                             <div className="mt-4 text-center">
                                 <h3 className="text-xl font-display text-dark-900">{project.title}</h3>
-                                <p className="text-sm text-gold-600 uppercase tracking-wider mt-1">{project.category}</p>
+                                <p className="text-sm text-yellow-700 uppercase tracking-wider mt-1 font-medium">{project.category}</p>
                             </div>
                         </motion.div>
                     ))}
